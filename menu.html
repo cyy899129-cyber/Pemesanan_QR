@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f32">
+  <title>Menu Kantin — Digital Canteen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="buyer-page">
+  <header class="buyer-header">
+    <div class="wrap buyer-header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">DC</span><span id="canteen-brand">Digital Canteen<small>Kantin Rusunawa</small></span></a>
+      <div class="table-indicator"><span class="table-indicator-label">NOMOR MEJA</span><b id="buyer-table-number">Memeriksa…</b></div>
+    </div>
+  </header>
+  <main class="buyer-main wrap">
+    <section id="buyer-error" class="notice notice-error" role="alert" hidden></section>
+    <section id="buyer-status-panel" class="buyer-status-panel" hidden></section>
+    <section class="buyer-intro">
+      <div><p class="eyebrow">PESAN DARI MEJA ANDA</p><h1>Menu kantin</h1><p>Pilih penjual dan menu. Pesanan akan dikirim langsung ke masing-masing penjual.</p></div>
+      <div class="buyer-order-count"><span id="buyer-vendor-count">0</span><small>penjual tersedia</small></div>
+    </section>
+    <section class="catalog-controls" aria-label="Pencarian dan filter menu">
+      <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="menu-search" type="search" placeholder="Cari makanan atau minuman" autocomplete="off"></label>
+      <label class="select-filter"><span>Penjual</span><select id="seller-filter"><option value="all">Semua penjual</option></select></label>
+      <label class="select-filter"><span>Urutkan harga</span><select id="price-sort"><option value="default">Rekomendasi</option><option value="asc">Termurah</option><option value="desc">Termahal</option></select></label>
+      <div class="category-filter" role="group" aria-label="Filter kategori">
+        <button type="button" class="active" data-category-filter="all">Semua</button>
+        <button type="button" data-category-filter="food">Makanan</button>
+        <button type="button" data-category-filter="drink">Minuman</button>
+      </div>
+    </section>
+    <p id="menu-result-count" class="catalog-result-count"></p>
+    <section id="product-grid" class="buyer-product-grid" aria-live="polite"></section>
+    <p id="catalog-empty" class="empty-state" hidden>Menu belum tersedia. Coba ubah pencarian atau filter.</p>
+    <section class="buyer-secondary">
+      <div><h2>Butuh bantuan?</h2><p>Tanyakan kepada penjual atau pengelola Kantin Rusunawa jika pesanan memerlukan perhatian.</p></div>
+      <a class="text-link" href="seller.html">Masuk penjual <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <div id="buyer-cart-bar" class="buyer-cart-bar" hidden>
+    <button id="open-cart" type="button" class="button button-primary"><span><b id="cart-count">0</b> item di keranjang</span><b id="cart-total">Rp0</b><span aria-hidden="true">→</span></button>
+  </div>
+  <div id="buyer-cart-sheet" class="sheet-backdrop" hidden>
+    <section class="checkout-sheet" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="sheet-grabber"></div>
+      <div class="modal-heading"><div><p class="eyebrow">RINGKASAN PESANAN</p><h2 id="checkout-title">Meja <span id="checkout-table-number">—</span></h2></div><button type="button" class="icon-button" id="close-cart" aria-label="Tutup keranjang">×</button></div>
+      <p class="muted">Menu dari setiap penjual akan dikirim sebagai pesanan terpisah.</p>
+      <div id="cart-lines" class="cart-lines"></div>
+      <div id="cart-vendor-summary" class="cart-vendor-summary"></div>
+      <div class="checkout-form">
+        <label>Nama pemesan <span class="muted">(opsional)</span><input id="buyer-name" maxlength="80" placeholder="Nama Anda"></label>
+        <label>Metode pembayaran<select id="buyer-payment"><option value="cash">Tunai</option><option value="qris">QRIS (pembayaran manual)</option></select></label>
+      </div>
+      <div class="checkout-total"><span>Total pembayaran</span><b id="checkout-total">Rp0</b></div>
+      <p id="checkout-error" class="form-message error-text" role="alert"></p>
+      <button id="send-order" type="button" class="button button-primary button-wide">Kirim pesanan</button>
+    </section>
+  </div>
+  <div id="buyer-toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/buyer-app.js"></script>
+</body>
+</html>

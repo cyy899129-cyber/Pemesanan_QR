@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f32">
+  <title>Masuk Penjual — Digital Canteen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-intro">
+      <a class="brand brand-light" href="index.html"><span class="brand-mark">DC</span><span>Digital Canteen<small>Kantin Rusunawa</small></span></a>
+      <div><p class="eyebrow">RUANG PENJUAL</p><h1>Kelola toko dan pesanan dari satu tempat.</h1><p>Masuk untuk mengatur menu, memproses pesanan, melihat penjualan, dan mencetak QR meja.</p></div>
+      <a class="auth-back" href="index.html">← Kembali ke beranda</a>
+    </section>
+    <section class="auth-card">
+      <div id="auth-config-error" class="notice notice-error" role="alert" hidden></div>
+      <div class="auth-tabs" role="tablist" aria-label="Akses penjual">
+        <button type="button" class="active" data-auth-tab="login" role="tab" aria-selected="true">Masuk</button>
+        <button type="button" data-auth-tab="register" role="tab" aria-selected="false">Daftar penjual</button>
+      </div>
+      <form id="login-form" class="form-stack">
+        <div><p class="eyebrow">SELAMAT DATANG KEMBALI</p><h2>Masuk ke toko</h2></div>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <button class="button button-primary button-wide" type="submit">Masuk</button>
+      </form>
+      <form id="register-form" class="form-stack" hidden>
+        <div><p class="eyebrow">AKUN PENJUAL BARU</p><h2>Daftarkan toko</h2><p class="muted">Setiap akun penjual hanya dapat mengelola menu dan pesanan miliknya.</p></div>
+        <label>Nama penjual / toko<input name="seller_name" autocomplete="organization" maxlength="80" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required><small>Minimal 8 karakter.</small></label>
+        <button class="button button-primary button-wide" type="submit">Buat akun penjual</button>
+      </form>
+      <p id="auth-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/seller-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f32">
+  <title>Dashboard Penjual — Digital Canteen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="seller-page">
+  <div id="seller-loading" class="page-state"><span class="loader"></span><p>Memuat ruang penjual…</p></div>
+  <div id="seller-fatal" class="page-state" hidden><div class="state-card"><span class="state-icon">!</span><h1>Tidak dapat membuka ruang penjual</h1><p id="seller-fatal-message"></p><a class="button button-primary" href="seller.html">Kembali ke login</a></div></div>
+  <div id="seller-app" class="seller-layout" hidden>
+    <aside class="seller-sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">DC</span><span>Digital Canteen<small>Ruang penjual</small></span></a>
+      <div class="sidebar-caption">TOKO</div>
+      <nav class="seller-nav" aria-label="Navigasi penjual">
+        <button type="button" class="active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button type="button" data-view="products"><span class="nav-icon">▦</span>Kelola Menu</button>
+        <button type="button" data-view="orders"><span class="nav-icon">◷</span>Pesanan Masuk<span class="nav-badge" id="pending-badge" hidden></span></button>
+        <button type="button" data-view="history"><span class="nav-icon">▤</span>Riwayat Penjualan</button>
+        <button type="button" data-view="account"><span class="nav-icon">⚙</span>Pengaturan & QR</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="seller-mini"><span class="avatar" id="seller-avatar">P</span><span><b id="sidebar-seller-name">Penjual</b><small>Akun penjual</small></span></div>
+        <button type="button" class="sidebar-logout" id="logout-button">Keluar</button>
+      </div>
+    </aside>
+    <div class="seller-main">
+      <header class="seller-topbar">
+        <div><p class="eyebrow" id="topbar-eyebrow">RINGKASAN TOKO</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="topbar-actions"><span class="connection-state" aria-live="polite"><span class="status-dot"></span>Menghubungkan…</span><span class="avatar" id="topbar-avatar">P</span></div>
+      </header>
+      <main class="seller-content">
+        <section class="seller-view" id="view-dashboard">
+          <div class="welcome-banner"><div><p class="eyebrow">TOKO ANDA</p><h2>Halo, <span id="welcome-name">Penjual</span></h2><p>Berikut ringkasan operasional kantin hari ini.</p></div><button class="button button-light" type="button" id="dashboard-add-product">+ Tambah menu</button></div>
+          <div class="metric-grid">
+            <article class="metric-card"><span>Menu aktif</span><b id="metric-products">—</b><small>Menu yang ditampilkan pembeli</small></article>
+            <article class="metric-card"><span>Pesanan hari ini</span><b id="metric-orders">—</b><small>Semua status pesanan</small></article>
+            <article class="metric-card metric-warn"><span>Menunggu konfirmasi</span><b id="metric-pending">—</b><small>Perlu segera ditinjau</small></article>
+            <article class="metric-card"><span>Sedang diproses</span><b id="metric-processing">—</b><small>Pesanan di dapur</small></article>
+            <article class="metric-card"><span>Pesanan selesai</span><b id="metric-completed">—</b><small>Hari ini</small></article>
+            <article class="metric-card metric-revenue"><span>Pendapatan hari ini</span><b id="metric-revenue">—</b><small>Dari pesanan selesai</small></article>
+          </div>
+          <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow">PERLU TINDAKAN</p><h2>Pesanan terbaru</h2></div><button type="button" class="text-button" data-view-link="orders">Lihat semua <span aria-hidden="true">→</span></button></div>
+            <div id="dashboard-orders" class="order-list"></div>
+          </section>
+        </section>
+
+        <section class="seller-view" id="view-products" hidden>
+          <div class="section-heading page-section-heading"><div><p class="eyebrow">KATALOG TOKO</p><h2>Kelola menu</h2><p>Menu milik toko Anda ditampilkan di katalog pembeli.</p></div><button class="button button-primary" type="button" id="add-product-button">+ Tambah menu</button></div>
+          <div class="panel filter-panel"><label class="search-field"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Cari nama menu"></label><select id="product-status-filter" aria-label="Filter status menu"><option value="all">Semua menu</option><option value="active">Menu aktif</option><option value="inactive">Menu nonaktif</option><option value="unavailable">Habis</option></select></div>
+          <div id="products-table-wrap" class="panel table-panel"></div>
+          <div id="products-mobile" class="product-mobile-list"></div>
+          <p id="products-empty" class="empty-state" hidden>Belum ada menu yang cocok. Tambahkan menu baru untuk mulai berjualan.</p>
+        </section>
+
+        <section class="seller-view" id="view-orders" hidden>
+          <div class="section-heading page-section-heading"><div><p class="eyebrow">PESANAN LANGSUNG</p><h2>Pesanan masuk</h2><p>Pesanan baru diperbarui otomatis saat diterima.</p></div><button type="button" class="button button-outline" id="refresh-orders">Muat ulang</button></div>
+          <div class="order-filters" id="order-status-filters">
+            <button type="button" class="active" data-order-filter="open">Berjalan</button>
+            <button type="button" data-order-filter="pending">Menunggu</button>
+            <button type="button" data-order-filter="completed">Selesai</button>
+            <button type="button" data-order-filter="rejected">Ditolak</button>
+          </div>
+          <div id="orders-list" class="order-list"></div>
+          <p id="orders-empty" class="empty-state" hidden>Tidak ada pesanan untuk filter ini.</p>
+        </section>
+
+        <section class="seller-view" id="view-history" hidden>
+          <div class="section-heading page-section-heading"><div><p class="eyebrow">CATATAN TRANSAKSI</p><h2>Riwayat penjualan</h2><p>Ringkasan pendapatan dan detail pesanan.</p></div></div>
+          <div class="panel date-filter"><label>Dari tanggal<input type="date" id="history-from"></label><label>Sampai tanggal<input type="date" id="history-to"></label><button type="button" class="button button-primary" id="filter-history">Terapkan filter</button></div>
+          <div class="history-summary"><article class="metric-card"><span>Jumlah transaksi</span><b id="history-count">0</b></article><article class="metric-card metric-revenue"><span>Total pendapatan selesai</span><b id="history-revenue">Rp0</b></article></div>
+          <div id="history-list" class="order-list"></div>
+          <p id="history-empty" class="empty-state" hidden>Belum ada riwayat pada tanggal tersebut.</p>
+        </section>
+
+        <section class="seller-view" id="view-account" hidden>
+          <div class="section-heading page-section-heading"><div><p class="eyebrow">PROFIL DAN MEJA</p><h2>Pengaturan akun & QR meja</h2><p>Perbarui profil toko dan cetak QR unik untuk tiap meja.</p></div></div>
+          <div class="settings-grid">
+            <form id="profile-form" class="panel form-stack">
+              <div><h3>Profil penjual</h3><p class="muted">Nama ini akan terlihat pembeli di katalog.</p></div>
+              <label>Nama toko<input name="name" id="profile-name" maxlength="80" required></label>
+              <label>Email akun<input name="email" id="profile-email" type="email" autocomplete="email" required></label>
+              <button class="button button-primary" type="submit">Simpan profil</button>
+              <button class="button button-outline" type="button" id="account-logout">Keluar dari akun</button>
+              <p class="form-message" id="profile-message" role="status"></p>
+            </form>
+            <form id="password-form" class="panel form-stack">
+              <div><h3>Ganti password</h3><p class="muted">Gunakan password minimal 8 karakter.</p></div>
+              <label>Password baru<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+              <button class="button button-outline" type="submit">Perbarui password</button>
+              <p class="form-message" id="password-message" role="status"></p>
+            </form>
+          </div>
+          <section class="panel qr-manager">
+            <div class="section-heading"><div><h3>QR Code nomor meja</h3><p class="muted">Kode meja tersimpan di database dan akan diisi otomatis saat dipindai.</p></div></div>
+            <form id="table-form" class="table-create-form">
+              <label>Nomor meja awal<input id="table-start" type="number" min="1" max="9999" value="1" required></label>
+              <label>Jumlah meja<input id="table-count" type="number" min="1" max="100" value="12" required></label>
+              <button class="button button-primary" type="submit">Buat / lengkapi QR meja</button>
+              <button class="button button-outline" type="button" id="print-tables">Cetak semua</button>
+            </form>
+            <p id="table-message" class="form-message" role="status"></p>
+            <div id="tables-list" class="table-grid"></div>
+          </section>
+        </section>
+      </main>
+      <footer class="seller-footer">Digital Canteen <span>Data toko tersimpan di Supabase</span></footer>
+    </div>
+    <nav class="mobile-seller-nav" aria-label="Navigasi bawah">
+      <button type="button" class="active" data-view="dashboard"><span>⌂</span>Ringkasan</button>
+      <button type="button" data-view="products"><span>▦</span>Menu</button>
+      <button type="button" data-view="orders"><span>◷</span>Pesanan<i id="mobile-pending-badge" hidden></i></button>
+      <button type="button" data-view="history"><span>▤</span>Riwayat</button>
+      <button type="button" data-view="account"><span>⚙</span>Akun</button>
+    </nav>
+  </div>
+  <div id="product-modal" class="modal-backdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">KATALOG TOKO</p><h2 id="product-modal-title">Tambah menu</h2></div><button type="button" class="icon-button" id="close-product-modal" aria-label="Tutup">×</button></div>
+      <form id="product-form" class="form-stack">
+        <input type="hidden" name="id">
+        <label>Nama menu<input name="name" maxlength="100" required></label>
+        <label>Kategori<select name="category_id" required><option value="food">Makanan</option><option value="drink">Minuman</option></select></label>
+        <label>Deskripsi <span class="muted">(opsional)</span><textarea name="description" rows="2" maxlength="500"></textarea></label>
+        <label>Harga dasar (Rp)<input name="price" type="number" min="0" step="500" required></label>
+        <label>Varian dengan harga berbeda <span class="muted">(opsional)</span><textarea name="variants" rows="3" placeholder="Ayam Crispy|13000&#10;Ayam Bakar|15000"></textarea><small>Satu varian per baris, format: nama|harga. Pembeli memilih varian melalui daftar pilihan.</small></label>
+        <div class="form-two-col">
+          <label>Ketersediaan<select name="available"><option value="true">Tersedia</option><option value="false">Habis</option></select></label>
+          <label>Status menu<select name="active"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></label>
+        </div>
+        <p id="product-form-error" class="form-message error-text" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="button button-outline" id="cancel-product">Batal</button><button type="submit" class="button button-primary" id="save-product-button">Simpan menu</button></div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/seller-app.js"></script>
+</body>
+</html>
